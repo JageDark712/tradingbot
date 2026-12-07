@@ -2,6 +2,11 @@
 
 Formato: fecha, quién (chat / Claude Code), archivos tocados y por qué.
 
+## 2026-12-07 — Claude Code — Recuperar conversación y ordenar docs mínimo
+- `docs/recovery/proyecto-trading-algoritmico-2026-11-03.md` (nuevo): copia del chat recuperado desde respaldo OmniRoute (SHA-256 verificado; el original del Escritorio se mantiene).
+- `docs/superpowers/plans/2026-12-07-organize-trading-docs.md` (nuevo): plan de organización mínima aprobada.
+- Sin mover: `TAREAS_CLAUDE_CODE.md` (duplicado referenciado), `todo-junto.patch` (referenciado), instaladores `.exe` (ignorados / usados por diagnóstico).
+
 ## 2026-10-06 — chat — Arranque del sistema, lote fijo y monitor combinado
 - `config/settings.py`: agrega `FIXED_LOT=0.01`, `MAX_RISK_PER_TRADE_PCT=0.03` y `ATR_TRAILING_MULTIPLIER=2.0`. El monitor importaba esta última y no existía: el ImportError impedía arrancar `run_all.py`.
 - `execution/multi_tp_monitor.py`: reescrito. SL escalonado (TP1=0.5R → breakeven, TP2=1R → SL en TP1) y trailing 2×ATR(H1) tras TP2; el TP final de 3R sigue en la orden. Corrige: faltaba `run_monitor()`; doble sufijo `m` al pedir velas (`ETHUSDmm`); el breakeven usaba el SL actual y podía aflojar un stop ya subido por el trailing. Sin cierres parciales (lote 0.01).
